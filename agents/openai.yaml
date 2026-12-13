@@ -1,0 +1,4 @@
+interface:
+  display_name: "SysML Modeler"
+  short_description: "按 SysML v2 语义开展正向设计、逆向建模、设计实现对照与模型质量评审"
+  default_prompt: "使用 $sysml-modeler 根据需求或代码建模，解释分包和交互边界，评审模型能支持哪些结论及仍缺哪些证据。"
