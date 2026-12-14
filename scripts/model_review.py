@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 import sys
+from model_rules import review_rules
 
 
 def ids(obj, key):
@@ -85,7 +86,7 @@ def review(rows, root=None, root_id=None):
                                     'client': a, 'supplier': b})
 
     interfaces = []
-    for k in named('InterfaceUsage'):
+    for k in sorted(k for k in paths if index[k]['@type']=='InterfaceUsage'):
         endpoints = links(k, 'relatedFeature')
         ends = []
         for endpoint in endpoints:
@@ -140,6 +141,7 @@ def review(rows, root=None, root_id=None):
         for x in links(k,'source'):after[x].append(k)
         for x in links(k,'target'):before[x].append(k)
     return {
+        'ruleReview': review_rules(index, paths, children, links),
         'controlNodes': [dict(ref(k), incoming=refs(before[k]), outgoing=refs(after[k])) for k in sorted(controls)],
         'reviewActionBranches': refs({k for k in actions if len(before[k])>1 or len(after[k])>1}),
         'scope': ref(top),

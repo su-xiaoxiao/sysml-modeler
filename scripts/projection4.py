@@ -1,6 +1,7 @@
 """Controlled semantic projection. Normal form keys are stable qualified local IDs."""
 import re
 from sources import require
+from model_rules import projection
 
 from controls4 import CONTROLS, SEQUENCES, check_controls
 
@@ -354,6 +355,8 @@ def render(g):
     for k in children(''):emit(k,1)
     check_controls(nodes)
     require(set(expected)==set(nodes),'unreachable owner')
+    violations=projection(nodes,KINDS,MEMBERS)
+    require(not violations,('SysML semantic constraints',violations))
     return '\n'.join(out+['}','']),expected
 
 def main():
